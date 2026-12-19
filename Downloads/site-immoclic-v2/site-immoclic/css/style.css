@@ -1,0 +1,126 @@
+/* =========================================================
+   ImmoClic – feuille de style
+   1. Variables   2. Base   3. En-tête   4. Recherche
+   5. Cartes d'annonces   6. Villes et pied de page
+   7. Fenêtre de dépôt   8. Responsive
+   ========================================================= */
+
+/* 1. Variables : les couleurs de la charte, réutilisées partout */
+:root {
+  --marine: #1B263B;     /* bleu marine */
+  --nuit: #0D1B2A;       /* bleu nuit */
+  --ardoise: #415A77;    /* bleu ardoise */
+  --sauge: #778D7A;      /* vert sauge */
+  --sable: #D4C4A8;      /* sable */
+  --clair: #EEF2F6;      /* gris bleuté très clair */
+  --encre: #0D1B2A;
+  --gris: #5C6B7A;
+  --radius: 12px;
+}
+/* 2. Base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Calibri, "Segoe UI", Arial, sans-serif; color: var(--encre); background: #fff; line-height: 1.5; }
+h1, h2, .logo { font-family: Cambria, Georgia, serif; }
+a { color: inherit; text-decoration: none; }
+
+/* 3. En-tête */
+header { background: var(--marine); color: #fff; position: sticky; top: 0; z-index: 10; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+.logo { font-size: 1.6rem; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+.logo .dot { width: 34px; height: 34px; }
+nav ul { list-style: none; display: flex; gap: 24px; }
+nav a { opacity: .9; }
+nav a:hover, nav a.active { opacity: 1; color: var(--sable); }
+.btn { display: inline-block; border: none; cursor: pointer; font: inherit; font-weight: bold; border-radius: 8px; padding: 10px 18px; background: var(--ardoise); color: #fff; transition: background .2s; }
+.btn:hover { background: #1B263B; }
+.btn.ghost { background: transparent; border: 2px solid var(--marine); color: var(--marine); }
+.btn.ghost:hover { background: var(--clair); }
+
+/* 4. Recherche */
+.hero { background: var(--clair); padding: 48px 0 40px; }
+.hero h1 { font-size: 2.4rem; color: var(--marine); line-height: 1.2; }
+.hero p { color: var(--gris); margin: 8px 0 24px; font-size: 1.1rem; }
+.search { background: #fff; border-radius: var(--radius); padding: 18px; box-shadow: 0 6px 24px rgba(13, 27, 42, .12);
+  display: grid; grid-template-columns: 1.4fr 1.6fr 1.3fr 1.2fr auto; gap: 12px; align-items: end; }
+.field label { display: block; font-size: .85rem; font-weight: bold; color: var(--marine); margin-bottom: 4px; }
+.field input, .field select { width: 100%; height: 44px; padding: 10px 12px; border: 1px solid #d9dfe7; border-radius: 8px; font: inherit; background: #fff; }
+.field input:focus, .field select:focus { outline: 2px solid var(--sauge); border-color: transparent; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip { border: 1px solid var(--marine); background: #fff; color: var(--marine); border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; font-size: .95rem; }
+.chip.on { background: var(--marine); color: #fff; }
+.cities { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; color: var(--marine); font-weight: bold; }
+#cityChips { display: flex; flex-wrap: wrap; gap: 8px; }
+.city-chip { border: none; background: #fff; color: var(--ardoise); border-radius: 999px; padding: 5px 12px; cursor: pointer; font: inherit; font-size: .9rem; font-weight: bold; box-shadow: 0 1px 4px rgba(13,27,42,.1); }
+.city-chip.on { background: var(--ardoise); color: #fff; }
+.sort { height: 44px; padding: 0 12px; border: 1px solid #d9dfe7; border-radius: 8px; font: inherit; background: #fff; }
+
+/* 5. Résultats et cartes d'annonces */
+main.wrap { padding-top: 40px; padding-bottom: 56px; }
+.results-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.results-head h2 { font-size: 1.6rem; color: var(--marine); }
+.results-head .tools { display: flex; gap: 12px; align-items: center; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { border-radius: var(--radius); overflow: hidden; background: #fff; box-shadow: 0 2px 12px rgba(13, 27, 42, .08); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(13, 27, 42, .14); }
+.photo { position: relative; height: 180px; display: grid; place-items: center; }
+.photo svg.house { width: 64px; height: 64px; opacity: .85; }
+.photo .ph-label { position: absolute; bottom: 8px; right: 10px; font-size: .75rem; color: #fff; background: rgba(13, 27, 42, .45); padding: 2px 8px; border-radius: 6px; }
+.badge { position: absolute; top: 12px; left: 12px; background: #fff; color: var(--marine); font-weight: bold; font-size: .8rem; padding: 4px 10px; border-radius: 999px; }
+.fav { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; border: none; background: #fff; cursor: pointer; display: grid; place-items: center; }
+.fav svg { width: 18px; height: 18px; fill: none; stroke: var(--ardoise); stroke-width: 2.2; }
+.fav.on svg { fill: var(--ardoise); }
+.body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.price { font-size: 1.35rem; font-weight: bold; color: var(--ardoise); }
+.title { font-weight: bold; font-size: 1.05rem; }
+.city { color: var(--gris); display: flex; align-items: center; gap: 4px; }
+.meta { display: flex; gap: 14px; color: var(--encre); font-size: .92rem; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--clair); }
+.mine-badge { left: auto; right: 56px; background: var(--sauge); color: #fff; }
+.card.mine { outline: 2px solid var(--sauge); }
+.del { margin-left: auto; border: none; background: none; color: var(--ardoise); font: inherit; font-size: .9rem; cursor: pointer; text-decoration: underline; }
+.more { text-align: center; margin-top: 32px; }
+.empty { text-align: center; padding: 48px; background: var(--clair); border-radius: var(--radius); color: var(--marine); display: none; }
+
+/* 6. Toutes les villes et pied de page */
+.all-cities { background: var(--clair); padding: 40px 0 48px; }
+.all-cities h2 { color: var(--marine); font-size: 1.6rem; margin-bottom: 18px; }
+.city-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+.city-item { text-align: left; border: 1px solid #e3e8ee; background: #fff; border-radius: 10px; padding: 10px 14px; font: inherit; font-weight: bold; color: var(--encre); cursor: pointer; }
+.city-item small { display: block; font-weight: normal; color: var(--gris); }
+.city-item:hover, .city-item.on { border-color: var(--ardoise); color: var(--ardoise); }
+footer { background: var(--nuit); color: #c9d3df; padding: 32px 0; font-size: .95rem; }
+footer .cols { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+footer strong { color: #fff; }
+
+/* 7. Fenêtre « Déposer une annonce » et message */
+dialog { border: none; border-radius: 16px; padding: 0; width: min(640px, 94vw); max-height: 92vh; margin: auto; box-shadow: 0 24px 64px rgba(13, 27, 42, .3); }
+dialog::backdrop { background: rgba(13, 27, 42, .55); }
+.depot { padding: 24px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.depot .full { grid-column: 1 / -1; }
+.depot-head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+.depot-head h2 { color: var(--marine); font-size: 1.5rem; }
+.close { border: none; background: var(--clair); width: 36px; height: 36px; border-radius: 50%; font-size: 1.4rem; cursor: pointer; color: var(--marine); }
+.depot input[type=file] { height: auto; padding: 8px; }
+.depot input:disabled { background: var(--clair); }
+.apercu { display: block; margin-top: 10px; max-height: 150px; border-radius: 8px; }
+.note { color: var(--gris); font-size: .88rem; }
+.depot-actions { display: flex; justify-content: flex-end; gap: 12px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 80px); opacity: 0; background: var(--encre); color: #fff; padding: 12px 20px; border-radius: 10px; transition: .3s; z-index: 20; pointer-events: none; }
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+/* 8. Responsive : tablette (960px) puis mobile (600px) */
+@media (max-width: 960px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .search { grid-template-columns: 1fr 1fr; }
+  .search .btn { grid-column: 1 / -1; }
+  /* le menu passe sous le logo et défile horizontalement */
+  .topbar { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 10px; }
+  nav { order: 3; width: 100%; overflow-x: auto; }
+  nav ul { gap: 18px; white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .grid, .search, .depot { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.8rem; }
+  .topbar .btn { padding: 8px 12px; font-size: .9rem; }
+  .topbar .btn .long { display: none; }
+}
